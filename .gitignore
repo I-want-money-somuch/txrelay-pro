@@ -11,3 +11,6 @@ typechain-types/
 *.log
 !.env.example
 !.env.production
+packages/server/.env
+packages/server/packages/
+tsconfig.tsbuildinfo
