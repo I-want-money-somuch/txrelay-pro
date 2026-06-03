@@ -1,0 +1,27 @@
+{
+  "name": "txrelay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TxRelay Pro – Premium decentralized transaction relaying service with MEV protection",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc -b packages/*/tsconfig.json",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:dashboard\"",
+    "dev:server": "npm run dev -w packages/server",
+    "dev:dashboard": "npm run dev -w packages/dashboard",
+    "test": "vitest run",
+    "lint": "eslint packages/*/src",
+    "format": "prettier --write 'packages/*/src/**/*.{ts,tsx,sol}'"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.18.1",
+    "concurrently": "^9.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.0.0"
+  }
+}

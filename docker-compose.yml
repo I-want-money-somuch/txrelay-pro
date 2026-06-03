@@ -1,0 +1,89 @@
+version: '3.9'
+
+services:
+  # PostgreSQL (production DB)
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: txrelay
+      POSTGRES_USER: txrelay
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-txrelay_secret}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U txrelay"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis (caching + rate limiting)
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redisdata:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # API Server
+  api:
+    build:
+      context: .
+      dockerfile: packages/server/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - DB_PATH=/data/txrelay.db
+      - RELAY_PRIVATE_KEY=${RELAY_PRIVATE_KEY}
+      - INFURA_KEY=${INFURA_KEY}
+      - ALCHEMY_KEY=${ALCHEMY_KEY}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - ADMIN_API_KEY=${ADMIN_API_KEY}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - CORS_ORIGIN=${CORS_ORIGIN:-https://txrelay.pro}
+    volumes:
+      - txrelay_data:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Dashboard (Nginx + React)
+  dashboard:
+    build:
+      context: .
+      dockerfile: packages/dashboard/Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # Optional: Hardhat node for local dev
+  # chain:
+  #   image: ghcr.io/foundry-rs/foundry:latest
+  #   command: anvil --host 0.0.0.0
+  #   ports:
+  #     - "8545:8545"
+
+volumes:
+  pgdata:
+  redisdata:
+  txrelay_data:
