@@ -95,6 +95,6 @@ billingRouter.get('/usage', requireApiKey, (req: Request, res: Response) => {
       end: new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).toISOString(),
     },
     estimatedBill: req.apiKey!.tier === Tier.FREE ? '$0.00'
-      : req.apiKey!.tier === Tier.PRO ? '$49.00' : '$499.00',
+      : req.apiKey!.tier === Tier.PRO ? '.00' : '.00',
   });
 });

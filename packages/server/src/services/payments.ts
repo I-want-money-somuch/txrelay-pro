@@ -177,7 +177,7 @@ class PayPalGateway implements PaymentGateway {
       if (userId) {
         // Determine tier from the amount
         const amount = body.resource?.purchase_units?.[0]?.amount?.value;
-        const tier: Tier = Number(amount) >= 499 ? Tier.ENTERPRISE : Tier.PRO;
+        const tier: Tier = Number(amount) >= 99 ? Tier.ENTERPRISE : Tier.PRO;
         await upgradeUser(userId, tier);
         return { success: true, userId, tier, event: eventType };
       }
@@ -269,7 +269,7 @@ class WeChatPayGateway implements PaymentGateway {
       const userId = outTradeNo?.split('_').pop() || '';
       // Determine tier from amount
       const amount = body.resource?.amount?.total;
-      const tier: Tier = Number(amount) >= 49900 ? Tier.ENTERPRISE : Tier.PRO;
+      const tier: Tier = Number(amount) >= 9900 ? Tier.ENTERPRISE : Tier.PRO;
       if (userId) {
         await upgradeUser(userId, tier);
         return { success: true, userId, tier, event: 'payment.success' };

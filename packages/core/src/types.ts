@@ -55,8 +55,8 @@ export const TIER_LIMITS: Record<Tier, {
 /** Pricing plans */
 export const PRICING = {
   [Tier.FREE]: { monthly: 0, yearly: 0 },
-  [Tier.PRO]: { monthly: 49, yearly: 470 },       // ~20% off yearly
-  [Tier.ENTERPRISE]: { monthly: 499, yearly: 4790 },
+  [Tier.PRO]: { monthly: 9, yearly: 86 },       // ~20% off yearly
+  [Tier.ENTERPRISE]: { monthly: 99, yearly: 950 },
 } as const;
 
 /** Supported chain configuration */

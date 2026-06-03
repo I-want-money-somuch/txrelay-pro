@@ -37,8 +37,8 @@ export const TIER_LIMITS: Record<Tier, {
 
 export const PRICING: Record<Tier, { monthly: number; yearly: number }> = {
   [Tier.FREE]: { monthly: 0, yearly: 0 },
-  [Tier.PRO]: { monthly: 49, yearly: 470 },
-  [Tier.ENTERPRISE]: { monthly: 499, yearly: 4790 },
+  [Tier.PRO]: { monthly: 9, yearly: 86 },
+  [Tier.ENTERPRISE]: { monthly: 99, yearly: 950 },
 };
 
 export interface ApiKey {

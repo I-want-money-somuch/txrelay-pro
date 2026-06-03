@@ -8,12 +8,12 @@ const plans = [
     highlighted: false,
   },
   {
-    id: 'pro', name: '专业版', price: '$49', period: '/月',
+    id: 'pro', name: '专业版', price: '$9', period: '/月',
     features: ['每日 5,000 笔', '6 条链', '私有中继 & Flashbots', 'MEV 保护', '捆绑(10笔)', '优先 Gas', '4h SLA'],
     highlighted: true,
   },
   {
-    id: 'enterprise', name: '企业版', price: '$499', period: '/月',
+    id: 'enterprise', name: '企业版', price: '$99', period: '/月',
     features: ['无限交易量', '全部 9+ 链', '私有中继池', '高级 MEV', '捆绑(50笔)', '专属 RPC', '15min SLA'],
     highlighted: false,
   },
@@ -94,8 +94,8 @@ export default function Plans() {
             <div className="plan-name">{plan.name}</div>
             <div className="plan-price">{plan.price}<span>{plan.period}</span></div>
             <div className="plan-period">
-              {plan.id === 'pro' && '年付 $470/年（省 20%）'}
-              {plan.id === 'enterprise' && '年付 $4,790/年（省 20%）'}
+              {plan.id === 'pro' && '年付 $86/年（省 20%）'}
+              {plan.id === 'enterprise' && '年付 $950/年（省 20%）'}
             </div>
 
             {plan.id === currentTier ? (
